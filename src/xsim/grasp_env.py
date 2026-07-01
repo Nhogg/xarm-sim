@@ -1,5 +1,4 @@
 import math
-import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from functools import partial
@@ -536,7 +535,7 @@ def _rewrite_robot_visual_urdf(robot_file: str, visual_materials=None) -> str:
             for child in list(material):
                 material.remove(child)
 
-    target_path = Path(tempfile.gettempdir()) / f"{source_path.stem}_nyx_materials.urdf"
+    target_path = source_path.with_name(f"{source_path.stem}_nyx_materials.urdf")
     tree.write(target_path, encoding="utf-8", xml_declaration=True)
     return str(target_path)
 
