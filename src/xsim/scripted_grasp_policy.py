@@ -82,6 +82,7 @@ def build_env(
         "box_fixed": False,
         "image_resolution": (64, 64),
         "visualize_camera": True,
+        "preview_cameras": False,
         "record_video": {"vis_cam": video_path},
         "use_nyx_camera": use_nyx_camera,
     }

@@ -229,8 +229,7 @@ class GraspEnv:
         def _read_sensor_cam(cam):
             return cam.read(envs_idx=0).rgb
 
-        # Debug live preview of sensor cameras
-        if self.env_cfg.get("visualize_camera", False):
+        if self.env_cfg.get("preview_cameras", False):
             self.scene.start_recording(
                 data_func=partial(_read_sensor_cam, self.left_cam),
                 rec_options=gs.recorders.MPLImagePlot(title="Left Camera"),
